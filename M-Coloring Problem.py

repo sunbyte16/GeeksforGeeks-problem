@@ -1,0 +1,28 @@
+
+class Solution:
+    def graphColoring(self, adj, m):
+        V = len(adj)
+        color = [-1] * V
+
+        def isSafe(node, c):
+            for neighbor in adj[node]:
+                if color[neighbor] == c:
+                    return False
+            return True
+
+        def solve(node):
+            if node == V:
+                return True
+
+            for c in range(m):
+                if isSafe(node, c):
+                    color[node] = c
+
+                    if solve(node + 1):
+                        return True
+
+                    color[node] = -1
+
+            return False
+
+        return solve(0)
